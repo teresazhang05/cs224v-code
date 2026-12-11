@@ -1,5 +1,5 @@
 # Tracing errors and testing corrections
-A small implementation of the two-part workflow in our CS224V project.
+An example implementation of the two-part workflow in our CS224V project (our raw data and results are too large for github)
 
 Part 1 reviews recorded agent work forward and backward, examines patterns
 across the task, and consolidates the findings. Part 2 proposes a correction
