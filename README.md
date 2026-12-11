@@ -6,10 +6,6 @@ across the task, and consolidates the findings. Part 2 proposes a correction
 for one finding, checks it independently, and compares continued work with
 and without the correction.
 
-This is a cleaned release implementation assembled from the study's prompts
-and procedures. It is not the historical benchmark harness and does not
-reproduce the paper's result tables on its own.
-
 ## Setup
 Use Python 3.10 or later:
 ```sh
@@ -67,15 +63,3 @@ used are separate fields. Do not count incomplete runs as successful repairs.
 Use `failed` for execution failures; a finished run with a low score is still
 `completed`. Summaries use completed runs with measured outcomes, while all
 attempts remain in `trials`.
-
-## Scope
-
-Prompts and schemas are adapted from the project's forward/backward review,
-task-wide investigation, and correction/checking procedures. Earlier
-experiments used task-specific investigations; this release collects the
-shared workflow into one interface. Benchmark data, saved environments,
-model clients, and benchmark evaluators are not included.
-The runner makes one review pass and one correction/check pass. Evidence
-requests are returned for follow-up; requested revisions or declined corrections
-stop before replay. Follow-up loops and benchmark-specific reminder or
-combined-correction comparisons are outside this minimal runner.
