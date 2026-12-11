@@ -1,4 +1,4 @@
-"""Review a trace, then test a selected correction with task-specific adapters."""
+"""Review agent work and compare correction outcomes."""
 
 from copy import deepcopy
 import json
@@ -11,7 +11,6 @@ from schemas import SCHEMAS
 
 
 def _validate(value, schema):
-    # Adapters return JSON data, including finite numbers rather than NaN/Inf.
     json.dumps(value, allow_nan=False)
     try:
         validate(value, schema)
@@ -112,7 +111,7 @@ def test_correction(trace, finding, checkpoint, call_agent, replay, repeats=3):
         "task": trace["task"],
         "steps": deepcopy(trace["steps"][:ids.index(checkpoint) + 1]),
     }
-    # Select a target retrospectively without passing its later history to repair.
+    # Keep later findings out of the correction input.
     target = {"id": finding["id"], "requirement": finding["requirement"]}
     correction = _call(call_agent, "repair", {
         "prefix": prefix, "checkpoint": checkpoint, "target": target,

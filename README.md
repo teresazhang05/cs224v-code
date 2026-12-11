@@ -13,10 +13,9 @@ python -m pip install -r requirements.txt
 python -m unittest
 ```
 
-The tests use fake agents and replay functions; they make no model calls.
-`example.json` is a synthetic trace showing the input format.
-Keep initial instructions in `task` and later instructions in chronological
-`steps`, so a checkpoint prefix does not contain future requirements.
+Run the tests locally with deterministic fixtures. `example.json` shows the
+input format using a synthetic trace.
+Store initial instructions in `task` and later instructions in ordered `steps`.
 
 ## Use
 
@@ -47,19 +46,16 @@ def replay(prefix, correction, run, checks):
 ```
 
 `call_agent` receives the stage prompt, its input, and its output schema.
-Use isolated contexts for independent reviews and correction checking. JSON
-validation does not verify the model's evidence.
+Use separate contexts for independent reviews and correction checking.
 
 `replay` receives the same checkpoint prefix, run index, and target/preservation
 checks in both conditions. Restore separate environments with the same model,
 tools, budget, and evaluation settings; introduce only the approved correction
-in the corrected condition. Checkpoint IDs must resolve to a saved state;
-this repository does not restore benchmark states.
+in the corrected condition. Use the checkpoint ID to restore its saved state.
 
 Return the replay fields in `schemas.py`, including completion status,
 target and preservation results, score, and evidence. Use `null` for an
-unmeasured outcome. Information remaining available and information actually
-used are separate fields. Do not count incomplete runs as successful repairs.
-Use `failed` for execution failures; a finished run with a low score is still
-`completed`. Summaries use completed runs with measured outcomes, while all
-attempts remain in `trials`.
+unmeasured outcome. Record information availability and use separately.
+Use `failed` for execution failures and `completed` for finished runs, including
+those with low scores. Summaries use completed runs with measured outcomes;
+`trials` retains every attempt.

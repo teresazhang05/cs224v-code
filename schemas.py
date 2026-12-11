@@ -1,4 +1,4 @@
-"""JSON contracts for the small audit and correction runner."""
+"""JSON schemas for pipeline inputs and outputs."""
 
 
 def _object(properties):
